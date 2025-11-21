@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GroundwaterRecharge</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header">
+    <div>
+        <img src="https://pbs.twimg.com/profile_images/1172993927/11_400x400.JPG" class="header-logo" alt="logo1">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTubpAI32RvasVdQj2WfljKddGxjOyofTQt_qYdf0LRylgzSyVrJ0hyS_NADEnarBByo54" class="header-logo" alt="logo2">
+    </div>
+    <h1>GroundwaterRecharge</h1>
+</div>
+
+<div id="map"></div>
+
+<!-- Legends (kept same as original; Land Use renamed to LULC) -->
+<div id="legend-landuse" class="legend-box" style="display:none">
+    <h4>LULC Legend</h4>
+    <div><span style="background:red;"></span> Settlement</div>
+    <div><span style="background:rgb(208, 215, 11);"></span> Agriculture</div>
+    <div><span style="background:rgb(14, 149, 228);"></span> Waterbody</div>
+    <div><span style="background:rgb(209, 142, 8);"></span> Barren Land</div>
+</div>
+
+<div id="legend-geology" class="legend-box" style="display:none">
+    <h4>Geology Legend</h4>
+    <div><span style="background:rgba(80, 192, 6, 0.331);"></span> Deccan Trap</div>
+</div>
+
+<div id="legend-lithology" class="legend-box" style="display:none">
+    <h4>Lithology Legend</h4>
+    <div><span style="background:rgba(202, 106, 32, 0.69);"></span> Basalt</div>
+    <div><span style="background:green;"></span> Alluvium</div>
+    <div><span style="background:rgb(35, 169, 236);"></span> Waterbody</div>
+</div>
+
+<div id="legend-geomorphology" class="legend-box" style="display:none">
+    <h4>Geomorphology Legend</h4>
+    <div><span style="background:rgba(232, 229, 227, 0.69);"></span> Low Disecreted Upper Plateau</div>
+    <div><span style="background:rgb(213, 114, 42);"></span> Moderately Dissected Structural Upper Plateau</div>
+    <div><span style="background:rgb(229, 232, 18);"></span> Pediment Pediplain Complex</div>
+    <div><span style="background:rgb(6, 142, 239);"></span> Pond</div>
+    <div><span style="background:rgb(5, 199, 233);"></span> River</div>
+    <div><span style="background:rgb(119, 222, 238);"></span> Lake</div>
+    <div><span style="background:rgb(87, 128, 203);"></span> Dam and Reservoir</div>
+</div>
+
+<div id="legend-drainage" class="legend-box" style="display:none">
+    <h4>Drainage Legend</h4>
+    <div><span style="background:rgba(107, 189, 222, 0.69);"></span> 0 - 1 km</div>
+    <div><span style="background:rgb(103, 184, 228);"></span> 1 - 2 km</div>
+    <div><span style="background:rgb(30, 176, 239);"></span> 2 - 3 km</div>
+    <div><span style="background:rgb(5, 132, 200);"></span> 3 - 4 km</div>
+    <div><span style="background:rgb(4, 107, 198);"></span> 4 - 5 km</div>
+</div>
+
+<div id="legend-rainfall" class="legend-box" style="display:none">
+    <h4>Rainfall Legend</h4>
+    <div><span style="background:rgba(166, 167, 229, 0.69);"></span> 0 - 60 mm</div>
+    <div><span style="background:rgb(127, 131, 206);"></span> 60 - 120 mm</div>
+    <div><span style="background:rgba(93, 93, 207, 0.694);"></span> 120 - 180 mm</div>
+    <div><span style="background:rgb(21, 101, 214);"></span> 180 - 240 mm</div>
+    <div><span style="background:rgb(64, 9, 215);"></span> 240 - 300 mm</div>
+</div>
+
+<div id="legend-runoff" class="legend-box" style="display:none">
+    <h4>Runoff Legend</h4>
+    <div><span style="background:rgba(107, 189, 222, 0.69);"></span> 0.294 - 0.295 m³/s</div>
+    <div><span style="background:rgb(103, 184, 228);"></span> 0.295 - 2.01 m³/s</div>
+    <div><span style="background:rgb(30, 176, 239);"></span> 2.011 - 2.558 m³/s</div>
+    <div><span style="background:rgb(5, 132, 200);"></span> 2.559 - 2.764 m³/s</div>
+</div>
+
+<div id="legend-slope" class="legend-box" style="display:none">
+    <h4>Slope Legend</h4>
+    <div><span style="background:rgb(224, 212, 194);"></span> 0 - 5°</div>
+    <div><span style="background:rgba(229, 186, 116, 0.942);"></span> 5 - 10°</div>
+    <div><span style="background:rgb(217, 137, 39);"></span> 10 - 15°</div>
+    <div><span style="background:rgb(116, 63, 1);"></span> 15 - 20°</div>
+    <div><span style="background:rgb(91, 39, 3);"></span> 20 - 25°</div>
+</div>
+
+<div id="legend-soil" class="legend-box" style="display:none">
+    <h4>Soil Legend</h4>
+    <div><span style="background:rgba(175, 4, 32, 0.69);"></span> Clayey</div>
+    <div><span style="background:rgb(80, 226, 80);"></span> Loamy</div>
+</div>
+
+<div id="legend-recharge" class="legend-box" style="display:none">
+    <h4>Recharge Zones Legend</h4>
+    <div><span style="background:rgba(177, 226, 231, 0.997);"></span> Very Low</div>
+    <div><span style="background:rgba(114, 222, 244, 0.942);"></span> Low</div>
+    <div><span style="background:rgb(60, 163, 232);"></span> Moderate</div>
+    <div><span style="background:rgb(23, 133, 235);"></span> High</div>
+    <div><span style="background:rgb(7, 93, 150);"></span> Very High</div>
+</div>
+
+<div id="contact-panel">
+    <p>Name: Mr. Pratik Chinchkar</p>
+    <p>Contact no: 7507648776</p>
+    <p>Email: pratikchinchkar5061@gmail.com</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+<script src="https://unpkg.com/leaflet-sidebar-v2/js/leaflet-sidebar.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>

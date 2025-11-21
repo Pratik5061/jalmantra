@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pairwise Comparison Tool</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-sidebar-v2/css/leaflet-sidebar.min.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="header">
+        <div>
+            <img src="https://pbs.twimg.com/profile_images/1172993927/11_400x400.JPG" class="header-logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTubpAI32RvasVdQj2WfljKddGxjOyofTQt_qYdf0LRylgzSyVrJ0hyS_NADEnarBByo54&usqp=CAU" class="header-logo">
+        </div>
+        <h2>Pairwise Comparison Matrix Tool (AHP)</h2>
+    </div>
+
+    <div id="main-container">
+        <div id="sidebar">
+            <div id="pairwise-form">
+                <h3>Enter Parameters (max 10)</h3>
+                <form id="param-form">
+                    <table id="param-table">
+                        <tr><th>Parameter</th><th></th></tr>
+                    </table>
+                    <button type="button" onclick="addParameterRow()">Add Parameter</button>
+                </form>
+                <br>
+                <button onclick="generateMatrix()">Generate Matrix</button>
+                <form id="matrix-form">
+                    <div id="matrix-container"></div>
+                    <button type="button" onclick="calculateWeights()">Calculate Weights</button>
+                </form>
+                <div id="weight-box">
+                    <h4>Calculated Weights</h4>
+                    <div id="weights-output"></div>
+                </div>
+            </div>
+
+        </div>
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

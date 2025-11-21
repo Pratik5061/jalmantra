@@ -1,0 +1,45 @@
+body, html { margin: 0; padding: 0; height: 100%; display: flex; flex-direction: column; }
+        #header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f2f2f2;
+            padding: 10px;
+        }
+        .header-logo { height: 50px; }
+
+        #main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            height: 100%;
+        }
+
+        #sidebar {
+            width: 350px;
+            padding: 10px;
+            background: #f9f9f9;
+            overflow-y: auto;
+        }
+
+        #map {
+            flex: 1;
+            height: 100%;
+        }
+
+        #ahp-form table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        #ahp-form th, #ahp-form td {
+            padding: 8px;
+            text-align: left;
+        }
+        #ahp-form input[type='number'] {
+            width: 60px;
+        }
+
+        #contact-panel {
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
